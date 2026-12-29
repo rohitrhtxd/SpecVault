@@ -91,31 +91,39 @@
 </head>
 <body>
 
-<div id="splashScreen" style="overflow:hidden;">
-  <div id="splashBg" style="position:absolute; inset:-15px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; opacity:0.32; filter:blur(2px); transform:scale(1.05);"></div>
-  <div style="position:absolute; inset:0; background:radial-gradient(circle at center, rgba(30,27,75,0.6) 0%, #09090b 85%);"></div>
+<div id="splashScreen" style="overflow:hidden; transition: opacity 0.8s ease, transform 0.8s ease;">
+  <div id="splashBg" style="position:absolute; inset:-15px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; opacity:0.55; filter:brightness(1.25) contrast(1.1) blur(1px); transform:scale(1.04);"></div>
+  <div style="position:absolute; inset:0; background:radial-gradient(circle at center, rgba(30,27,75,0.45) 0%, rgba(9,9,11,0.88) 88%);"></div>
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center;">
-    <img src="SpecVault 1 Controller SV.png" alt="SpecVault" style="width:92px; height:92px; border-radius:24px; box-shadow:0 0 40px rgba(56,189,248,0.65); animation:pulseGlow 1.2s ease-in-out infinite alternate;" />
-    <div class="splash-title">SpecVault</div>
-    <div class="splash-bar"><div class="splash-fill"></div></div>
+    <img src="SpecVault 1 Controller SV.png" alt="SpecVault" style="width:94px; height:94px; border-radius:24px; box-shadow:0 0 45px rgba(56,189,248,0.75); animation:pulseGlow 1.6s ease-in-out infinite alternate;" />
+    <div class="splash-title" style="animation: slideUpFade 0.9s ease forwards;">SpecVault</div>
+    <div class="splash-bar" style="width:160px;"><div class="splash-fill" style="animation: loadBar 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;"></div></div>
   </div>
 </div>
 <script>
   (function(){
-    var m = 'https://' + 'media.' + 'rawg.' + 'io/media/games/';
-    var pics = [
-      m + '20a/20aa03a10cda45239fe22d035c0ebe64.jpg',
-      m + '511/5118aff5091cb3efec399c808f8c598f.jpg',
-      m + '26d/26d4437715bee60138dab4a7c8c59c92.jpg',
-      m + 'b45/b45575f34285f2c4479c9a5f719d972e.jpg',
-      m + 'b29/b294fdd866dcdb643e7bab370a55ce85.jpg',
-      m + '73e/73eecb8909e0c39fb246f457b5d6cbbe.jpg'
+    var k = 'cc04b4cb47c743f39a236fd170de7fbd';
+    var u = 'https://' + 'api.' + 'rawg.' + 'io/api/games?key=' + k + '&page_size=1&search=';
+    var titles = [
+      'Grand Theft Auto VI',
+      'Call of Duty Modern Warfare',
+      'Black Myth Wukong',
+      'Ghost of Tsushima',
+      'Marvel Spider-Man 2',
+      'Cyberpunk 2077'
     ];
     var bg = document.getElementById('splashBg');
-    pics.forEach(function(u){ bg.innerHTML += '<img src="'+u+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />'; });
+    titles.forEach(function(t){
+      fetch(u + encodeURIComponent(t))
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(d.results && d.results[0] && d.results[0].background_image){
+            bg.innerHTML += '<img src="'+d.results[0].background_image+'" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />';
+          }
+        }).catch(function(){});
+    });
   })();
 </script>
-
 <div class="container">
   <div class="top-nav">
     <div class="brand-mini">SpecVault</div>
