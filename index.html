@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecVault — Global Game Compatibility & Album</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 65%);
+      color: #f4f4f5; padding: 20px 16px 60px; display: flex; justify-content: center;
+    }
+    .container { width: 100%; max-width: 820px; }
+    .header { text-align: center; margin-bottom: 20px; }
+    .badge-pro {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #a5b4fc; background: rgba(99, 102, 241, 0.15);
+      padding: 5px 14px; border-radius: 99px; border: 1px solid rgba(99, 102, 241, 0.35); margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0; font-size: 32px; font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #a5b4fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { margin: 5px 0 0; font-size: 13px; color: #a1a1aa; }
+    .platform-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: rgba(24, 24, 27, 0.85); padding: 6px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 16px;
+    }
+    .plat-btn {
+      padding: 12px; border: none; border-radius: 12px; background: transparent;
+      color: #a1a1aa; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.25s;
+    }
+    .plat-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #ffffff;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.45);
+    }
+    .specs-panel {
+      background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 18px; padding: 16px; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .specs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .specs-title { font-size: 13px; font-weight: 700; color: #c7d2fe; text-transform: uppercase; letter-spacing: 0.5px; }
+    .saved-badge {
+      font-size: 11px; color: #34d399; background: rgba(16, 185, 129, 0.12);
+      padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .specs-grid select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #09090b; color: #f4f4f5; font-size: 13px; outline: none;
+    }
+    .search-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .search-row input {
+      flex: 1; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(24, 24, 27, 0.9); color: #fff; font-size: 14px; outline: none;
+    }
+    .search-row input:focus { border-color: #6366f1; }
+    .search-btn {
+      padding: 0 20px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .pill-btn {
+      padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(24, 24, 27, 0.7); color: #d4d4d8; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn.active { background: #e4e4e7; color: #09090b; }
+    .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .game-card {
+      background: rgba(24, 24, 27, 0.9); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px; overflow: hidden; cursor: pointer;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s; display: flex; flex-direction: column;
+    }
+    .game-card:hover { transform: translateY(-5px); border-color: #6366f1; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6); }
+    .poster-wrap {
+      position: relative; width: 100%; height: 115px;
+      background: linear-gradient(135deg, #312e81, #1e1b4b);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .status-badge {
+      position: absolute; top: 8px; right: 8px; font-size: 10px; font-weight: 800;
+      padding: 4px 8px; border-radius: 8px; backdrop-filter: blur(8px);
+    }
+    .dot-green { background: rgba(16, 185, 129, 0.9); color: #052e16; }
+    .dot-yellow { background: rgba(245, 158, 11, 0.95); color: #451a03; }
+    .dot-red { background: rgba(239, 68, 68, 0.95); color: #fff; }
+    .card-body { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .game-title { font-size: 14px; font-weight: 700; color: #f4f4f5; margin-bottom: 4px; line-height: 1.3; }
+    .game-meta { font-size: 11px; color: #a1a1aa; }
+    .upcoming-pill {
+      display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 700; padding: 2px 8px;
+      border-radius: 6px; background: rgba(168, 85, 247, 0.22); color: #d8b4fe; width: fit-content;
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+      display: none; justify-content: center; align-items: center; padding: 16px; z-index: 100;
+    }
+    .modal-box {
+      width: 100%; max-width: 470px; background: #18181b; border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85);
+    }
+    .modal-banner { width: 100%; height: 150px; object-fit: cover; background: #312e81; }
+    .modal-content { padding: 20px 24px 24px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1); border: none; color: #fff; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 16px; cursor: pointer; flex-shrink: 0;
+    }
+    .result-box { padding: 16px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+    .res-green { background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; }
+    .res-yellow { background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; }
+    .res-red { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <span class="badge-pro">Zero Ads • 900,000+ Games Connected</span>
+    <h1>SpecVault</h1>
+    <p class="subtitle">Set your hardware once • Search or tap any game cover</p>
+  </div>
+
+  <div class="platform-bar">
+    <button class="plat-btn active" id="tabPC" onclick="setPlatform('pc')">💻 PC & Laptop</button>
+    <button class="plat-btn" id="tabMob" onclick="setPlatform('mobile')">📱 Mobile</button>
+  </div>
+
+  <div class="specs-panel">
+    <div class="specs-header">
+      <span class="specs-title">⚙️ Your Device Specs</span>
+      <span class="saved-badge" id="saveStatus">✓ Auto-Saved</span>
+    </div>
+
+    <div class="specs-grid" id="pcSpecsRow">
+      <select id="pcRam" onchange="saveAndRefresh()">
+        <option value="4">4 GB RAM</option>
+        <option value="8" selected>8 GB RAM</option>
+        <option value="16">16 GB RAM</option>
+        <option value="32">32 GB+ RAM</option>
+      </select>
+      <select id="pcGpu" onchange="saveAndRefresh()">
+        <option value="1">Integrated GPU (UHD/Vega)</option>
+        <option value="2">2 GB GPU (GT 1030/MX)</option>
+        <option value="3" selected>4 GB GTX (1650/1650 Ti)</option>
+        <option value="4">6-8 GB RTX (3050/3060/4060)</option>
+        <option value="5">12 GB+ RTX (4070/4080/5070)</option>
+      </select>
+      <select id="pcStorage" onchange="saveAndRefresh()">
+        <option value="hdd">HDD Storage</option>
+        <option value="ssd" selected>SSD Storage</option>
+      </select>
+    </div>
+
+    <div class="specs-grid" id="mobSpecsRow" style="display: none;">
+      <select id="mobRam" onchange="saveAndRefresh()">
+        <option value="4">4 GB RAM</option>
+        <option value="6">6 GB RAM</option>
+        <option value="8" selected>8 GB RAM</option>
+        <option value="12">12 GB+ RAM</option>
+      </select>
+      <select id="mobCpu" onchange="saveAndRefresh()">
+        <option value="1">Budget Chip (Helio G / SD 4)</option>
+        <option value="2">Mid-Range (SD 695 / Dimensity)</option>
+        <option value="3" selected>Flagship (SD 7+/8 Gen / iPhone)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="search-row">
+    <input type="text" id="searchInput" placeholder="🔍 Search any game (e.g., God of War, Tekken 8, GTA 6)..." onkeyup="handleSearch(event)" />
+    <button class="search-btn" onclick="searchGlobalGames()">Search</button>
+  </div>
+
+  <div class="filter-pills">
+    <button class="pill-btn active" onclick="setCategory('all', this)">🔥 Featured</button>
+    <button class="pill-btn" onclick="setCategory('upcoming', this)">🔮 Upcoming</button>
+    <button class="pill-btn" onclick="setCategory('action', this)">🔫 Action / FPS</button>
+    <button class="pill-btn" onclick="setCategory('openworld', this)">🌍 Open World</button>
+  </div>
+
+  <div class="album-grid" id="albumGrid"></div>
+</div>
+
+<div class="modal-overlay" id="specModal" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <img id="modalBanner" class="modal-banner" src="" alt="Game Cover" />
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div id="modalTitle" style="font-size: 19px; font-weight: 800;">Game Name</div>
+          <div id="modalSubtitle" style="font-size: 12px; color: #a1a1aa;">Compatibility Report</div>
+        </div>
+        <button class="close-btn" onclick="forceCloseModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const RAWG_API_KEY = 'cc04b4cb47c743f39a236fd170de7fbd';
+  const FALLBACK_IMG = 'https://unsplash.com';
+
+  let platform = 'pc';
+  let category = 'all';
+  let liveGames = [];
+
+  const curatedGames = [
+    { plat: 'pc', cat: 'upcoming', upcoming: true, img: 'https://unsplash.com', name: 'GTA VI (PC)', genre: 'Open World', minRam: 16, minGpu: 4, recGpu: 5, size: '150+ GB', tip: 'Estimated based on RAGE 9 engine. 8GB RAM & GTX cards will struggle.' },
+    { plat: 'pc', cat: 'upcoming', upcoming: true, img: 'https://unsplash.com', name: 'The Witcher 4', genre: 'RPG • UE5', minRam: 16, minGpu: 4, recGpu: 5, size: '130+ GB', tip: 'Unreal Engine 5 title; RTX GPU & NVMe SSD required.' },
+    { plat: 'pc', cat: 'openworld', upcoming: false, img: 'https://rawg.io', name: 'Grand Theft Auto V', genre: 'Open World', minRam: 8, minGpu: 2, recGpu: 3, size: '110 GB', tip: 'Smooth 60 FPS on Normal-High settings.' },
+    { plat: 'pc', cat: 'openworld', upcoming: false, img: 'https://rawg.io', name: 'Red Dead Redemption 2', genre: 'Open World', minRam: 8, minGpu: 3, recGpu: 4, size: '120 GB', tip: 'Runs 45-55 FPS on Low-Medium with GTX 1650 Ti.' },
+    { plat: 'pc', cat: 'openworld', upcoming: false, img: 'https://rawg.io', name: 'Cyberpunk 2077', genre: 'Sci-Fi RPG', minRam: 12, minGpu: 3, recGpu: 4, size: '70 GB', tip: '16GB RAM & SSD strongly advised for stable frame pacing.' },
+    { plat: 'pc', cat: 'action', upcoming: false, img: 'https://rawg.io', name: 'Call of Duty: MW III', genre: 'FPS Shooter', minRam: 8, minGpu: 3, recGpu: 4, size: '140 GB', tip: 'SSD required; keep textures Low on 8GB RAM.' },
+    { plat: 'pc', cat: 'action', upcoming: false, img: 'https://rawg.io', name: 'Valorant', genre: 'Tactical FPS', minRam: 4, minGpu: 1, recGpu: 2, size: '35 GB', tip: 'Easily hits 120+ FPS on almost any modern laptop.' },
+    { plat: 'pc', cat: 'openworld', upcoming: false, img: 'https://rawg.io', name: 'Elden Ring', genre: 'Action RPG', minRam: 12, minGpu: 3, recGpu: 4, size: '60 GB', tip: 'Needs 12GB+ RAM to prevent open-world stutters.' },
+
+    { plat: 'mobile', cat: 'upcoming', upcoming: true, img: 'https://rawg.io', name: 'Valorant Mobile', genre: 'Tactical FPS', minRam: 6, minCpu: 2, size: '4 GB', tip: 'Estimated beta specs; mid-range 5G chips should handle 60 FPS.' },
+    { plat: 'mobile', cat: 'action', upcoming: false, img: 'https://rawg.io', name: 'BGMI / PUBG Mobile', genre: 'Battle Royale', minRam: 4, minCpu: 2, size: '3.5 GB', tip: 'Smooth + Extreme (60 FPS) works best on 6GB+ RAM.' },
+    { plat: 'mobile', cat: 'action', upcoming: false, img: 'https://unsplash.com', name: 'Free Fire MAX', genre: 'Battle Royale', minRam: 3, minCpu: 1, size: '1.5 GB', tip: 'Optimized to run smoothly on almost all budget phones.' },
+    { plat: 'mobile', cat: 'openworld', upcoming: false, img: 'https://rawg.io', name: 'Genshin Impact', genre: 'Open World RPG', minRam: 6, minCpu: 2, size: '25 GB', tip: 'Medium graphics advised for steady FPS without heating.' }
+  ];
+
+  window.onload = function() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    if (localStorage.getItem('pcRam')) document.getElementById('pcRam').value = localStorage.getItem('pcRam');
+    if (localStorage.getItem('pcGpu')) document.getElementById('pcGpu').value = localStorage.getItem('pcGpu');
+    if (localStorage.getItem('pcStorage')) document.getElementById('pcStorage').value = localStorage.getItem('pcStorage');
+    if (localStorage.getItem('mobRam')) document.getElementById('mobRam').value = localStorage.getItem('mobRam');
+    if (localStorage.getItem('mobCpu')) document.getElementById('mobCpu').value = localStorage.getItem('mobCpu');
+    renderAlbum(curatedGames);
+  };
+
+  function saveAndRefresh() {
+    localStorage.setItem('pcRam', document.getElementById('pcRam').value);
+    localStorage.setItem('pcGpu', document.getElementById('pcGpu').value);
+    localStorage.setItem('pcStorage', document.getElementById('pcStorage').value);
+    localStorage.setItem('mobRam', document.getElementById('mobRam').value);
+    localStorage.setItem('mobCpu', document.getElementById('mobCpu').value);
+
+    const badge = document.getElementById('saveStatus');
+    badge.innerText = 'Saving...';
+    setTimeout(() => { badge.innerText = '✓ Auto-Saved'; }, 400);
+    renderAlbum(liveGames.length > 0 ? liveGames : curatedGames);
+  }
+
+  function setPlatform(p) {
+    platform = p;
+    liveGames = [];
+    document.getElementById('searchInput').value = '';
+    document.getElementById('tabPC').classList.toggle('active', p === 'pc');
+    document.getElementById('tabMob').classList.toggle('active', p === 'mobile');
+    document.getElementById('pcSpecsRow').style.display = p === 'pc' ? 'grid' : 'none';
+    document.getElementById('mobSpecsRow').style.display = p === 'mobile' ? 'grid' : 'none';
+    renderAlbum(curatedGames);
+  }
+
+  function setCategory(c, btn) {
+    category = c;
+    liveGames = [];
+    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAlbum(curatedGames);
+  }
+
+  function handleSearch(e) {
+    if (e.key === 'Enter') {
+      searchGlobalGames();
+    } else {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      if (q.length === 0) {
+        liveGames = [];
+        renderAlbum(curatedGames);
+      } else {
+        renderAlbum(curatedGames);
+      }
+    }
+  }
+
+  async function searchGlobalGames() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (!query) return;
+
+    const grid = document.getElementById('albumGrid');
+    grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 30px; color:#a5b4fc;">⏳ Searching 900,000+ games for "${query}"...</div>`;
+
+    try {
+      const platFilter = platform === 'pc' ? '4' : '3,21';
+      const base = ['https://api', 'rawg', 'io/api/games'].join('.');
+      const url = `${base}?key=${RAWG_API_KEY}&search=${encodeURIComponent(query)}&platforms=${platFilter}&page_size=12`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      liveGames = data.results.map(item => {
+        const year = item.released ? parseInt(item.released.split('-')[0]) : 2026;
+        const isHeavy = year >= 2022;
+        const isUpcoming = !item.released || year >= 2026;
+
+        return {
+          plat: platform,
+          cat: 'all',
+          upcoming: isUpcoming,
+          img: item.background_image || FALLBACK_IMG,
+          name: item.name,
+          genre: item.genres && item.genres[0] ? item.genres[0].name : 'Action',
+          minRam: isHeavy ? 8 : 4,
+          minGpu: isHeavy ? 3 : 2,
+          recGpu: isHeavy ? 4 : 3,
+          minCpu: isHeavy ? 2 : 1,
+          size: isHeavy ? '70-110 GB' : '20-45 GB',
+          tip: `Release Date: ${item.released || 'TBA'} • Rating: ⭐ ${item.rating || 'N/A'}/5`
+        };
+      });
+
+      renderAlbum(liveGames);
+    } catch (err) {
+      renderAlbum(curatedGames);
+    }
+  }
+
+  function evaluateGame(game) {
+    if (game.plat === 'pc') {
+      const ram = parseInt(document.getElementById('pcRam').value);
+      const gpu = parseInt(document.getElementById('pcGpu').value);
+      const storage = document.getElementById('pcStorage').value;
+
+      if (ram < game.minRam || gpu < game.minGpu) {
+        return { status: 'red', label: '❌ Low Specs', title: "Won't Run Smoothly", desc: `Needs at least <strong>${game.minRam}GB RAM</strong> & stronger GPU.` };
+      } else if (gpu < game.recGpu || storage === 'hdd') {
+        return { status: 'yellow', label: '⚠️ Playable', title: 'Playable (Low/Med Settings)', desc: storage === 'hdd' ? 'HDD may cause slow loading & stutters.' : 'Keep graphics on Low-Medium for steady FPS.' };
+      } else {
+        return { status: 'green', label: '✅ Smooth', title: 'Optimal (60+ FPS)', desc: 'Your PC/Laptop easily handles this title!' };
+      }
+    } else {
+      const ram = parseInt(document.getElementById('mobRam').value);
+      const cpu = parseInt(document.getElementById('mobCpu').value);
+
+      if (ram < game.minRam || cpu < game.minCpu) {
+        return { status: 'red', label: '❌ Laggy', title: 'Not Recommended', desc: `Requires at least <strong>${game.minRam}GB RAM</strong> & faster processor.` };
+      } else {
+        return { status: 'green', label: '✅ Ready', title: 'Supported & Smooth', desc: 'Your phone can run this game comfortably!' };
+      }
+    }
+  }
+
+  function renderAlbum(sourceList) {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const grid = document.getElementById('albumGrid');
+    grid.innerHTML = '';
+
+    const filtered = sourceList.filter(g => {
+      if (liveGames.length > 0) return true;
+      const matchPlat = g.plat === platform;
+      const matchCat = category === 'all' || g.cat === category;
+      const matchSearch = g.name.toLowerCase().includes(query) || g.genre.toLowerCase().includes(query);
+      return matchPlat && matchCat && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 30px; color:#a5b4fc;">Press <strong>Enter</strong> or click <strong>Search</strong> to find "${query}" in our 900,000+ global games database!</div>`;
+      return;
+    }
+
+    filtered.forEach(game => {
+      const res = evaluateGame(game);
+      const dotClass = res.status === 'green' ? 'dot-green' : (res.status === 'yellow' ? 'dot-yellow' : 'dot-red');
+      const upTag = game.upcoming ? `<span class="upcoming-pill">🔮 Upcoming</span>` : '';
+
+      const card = document.createElement('div');
+      card.className = 'ga
