@@ -30,4 +30,4 @@ function renderAlbum(list){var q=document.getElementById('searchInput').value.to
 function closeModal(e){if(e.target.id=='specModal')forceCloseModal();}
 function forceCloseModal(){document.getElementById('specModal').style.display='none';}
 renderAlbum(db);
-db.forEach(function(g){fetch(U+'?key='+K+'&search='+encodeURIComponent(g.n)+'&page_size=1').then(function(r){return r.json();}).then(function(d){if(d.results&&d.results[0]&&d.results[0].background_image){g.i=d.results[0].background_image;if(!live.length)renderAlbum(db);}}).catch(function(){});});
+db.forEach(function(g){fetch(U+'?key='+K+'&search='+encodeURIComponent(g.n)+'&page_size=1').then(function(r){return r.json();}).then(function(d){if(d.results&&d.results[0]&&d.results[0].background_image){g.i=d.results[0].background_image;if(!live.length)renderAlbum(db);}}).catch(function(){});});'https://api' + '.rawg' + '.io/api/games';
