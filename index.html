@@ -53,19 +53,16 @@
   </style>
 </head>
 <body>
-
 <div class="container">
   <div class="header">
     <span class="badge-pro">Zero Ads • HD Game Vault</span>
     <h1>SpecVault</h1>
     <p class="subtitle">Set your hardware once • Tap any game poster for instant analysis</p>
   </div>
-
   <div class="platform-bar">
     <button class="plat-btn active" id="tabPC" onclick="setPlatform('pc')">💻 PC & Laptop</button>
     <button class="plat-btn" id="tabMob" onclick="setPlatform('mobile')">📱 Mobile</button>
   </div>
-
   <div class="specs-panel">
     <div class="specs-header">
       <span class="specs-title">⚙️ Your Device Specs</span>
@@ -104,22 +101,18 @@
       </select>
     </div>
   </div>
-
   <div class="search-row">
     <input type="text" id="searchInput" placeholder="🔍 Search any game in the world (e.g., God of War, GTA 6, Spider-Man)..." onkeyup="handleSearch(event)" />
     <button class="search-btn" onclick="searchGlobalGames()">Search</button>
   </div>
-
   <div class="filter-pills">
     <button class="pill-btn active" onclick="setCategory('all', this)">🔥 Featured</button>
     <button class="pill-btn" onclick="setCategory('upcoming', this)">🔮 Upcoming</button>
     <button class="pill-btn" onclick="setCategory('action', this)">🔫 Action / FPS</button>
     <button class="pill-btn" onclick="setCategory('openworld', this)">🌍 Open World</button>
   </div>
-
   <div class="album-grid" id="albumGrid"></div>
 </div>
-
 <div class="modal-overlay" id="specModal" onclick="closeModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
     <img id="modalBanner" class="modal-banner" src="" alt="Cover" />
@@ -135,151 +128,6 @@
     </div>
   </div>
 </div>
-
-<script>
-  var API_KEY = 'cc04b4cb47c743f39a236fd170de7fbd';
-  var API_HOST = ['https://api', 'rawg', 'io/api/games'].join('.');
-  var FALLBACK_POSTER = 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="400" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23312e81"/><stop offset="100%" stop-color="%2309090b"/></linearGradient></defs><rect width="400" height="500" fill="url(%23g)"/></svg>';
-
-  var platform = 'pc';
-  var category = 'all';
-  var liveGames = [];
-
-  var gamesDB = [
-    { plat: 'pc', cat: 'upcoming', upcoming: true, img: '', name: 'GTA VI (PC)', genre: 'Open World', minRam: 16, minGpu: 4, recGpu: 5, size: '150+ GB', tip: 'Estimated based on RAGE 9 engine. 8GB RAM & GTX cards will struggle.' },
-    { plat: 'pc', cat: 'upcoming', upcoming: true, img: '', name: 'The Witcher 4', genre: 'RPG • UE5', minRam: 16, minGpu: 4, recGpu: 5, size: '130+ GB', tip: 'Unreal Engine 5 title; RTX GPU & NVMe SSD required.' },
-    { plat: 'pc', cat: 'action', upcoming: false, img: '', name: 'God of War', genre: 'Action Adventure', minRam: 8, minGpu: 3, recGpu: 4, size: '70 GB', tip: 'Runs around 45-55 FPS on Original/Low settings with GTX 1650 Ti.' },
-    { plat: 'pc', cat: 'action', upcoming: false, img: '', name: 'Tekken 8', genre: 'Fighting • UE5', minRam: 8, minGpu: 3, recGpu: 4, size: '100 GB', tip: 'Needs SSD and Medium settings for locked 60 FPS.' },
-    { plat: 'pc', cat: 'openworld', upcoming: false, img: '', name: 'Grand Theft Auto V', genre: 'Open World', minRam: 8, minGpu: 2, recGpu: 3, size: '110 GB', tip: 'Smooth 60 FPS on Normal-High settings.' },
-    { plat: 'pc', cat: 'openworld', upcoming: false, img: '', name: 'Red Dead Redemption 2', genre: 'Open World', minRam: 8, minGpu: 3, recGpu: 4, size: '120 GB', tip: 'Runs 45-55 FPS on Low-Medium with GTX 1650 Ti.' },
-    { plat: 'pc', cat: 'openworld', upcoming: false, img: '', name: 'Cyberpunk 2077', genre: 'Sci-Fi RPG', minRam: 12, minGpu: 3, recGpu: 4, size: '70 GB', tip: '16GB RAM & SSD strongly advised for stable FPS.' },
-    { plat: 'pc', cat: 'action', upcoming: false, img: '', name: 'Call of Duty: MW III', genre: 'FPS Shooter', minRam: 8, minGpu: 3, recGpu: 4, size: '140 GB', tip: 'SSD required; keep textures Low on 8GB RAM.' },
-    { plat: 'pc', cat: 'action', upcoming: false, img: '', name: 'Valorant', genre: 'Tactical FPS', minRam: 4, minGpu: 1, recGpu: 2, size: '35 GB', tip: 'Easily hits 120+ FPS on almost any modern laptop.' },
-    { plat: 'pc', cat: 'openworld', upcoming: false, img: '', name: 'Elden Ring', genre: 'Action RPG', minRam: 12, minGpu: 3, recGpu: 4, size: '60 GB', tip: 'Needs 12GB+ RAM to prevent open-world stutters.' },
-    { plat: 'pc', cat: 'openworld', upcoming: false, img: '', name: 'Forza Horizon 5', genre: 'Open World Racing', minRam: 8, minGpu: 3, recGpu: 4, size: '110 GB', tip: 'Well optimized; runs at 60 FPS on Medium-High.' },
-    { plat: 'pc', cat: 'openworld', upcoming: false, img: '', name: 'Minecraft', genre: 'Sandbox', minRam: 4, minGpu: 1, recGpu: 2, size: '2 GB', tip: 'Runs smoothly on almost all PCs & laptops.' },
-    { plat: 'mobile', cat: 'upcoming', upcoming: true, img: '', name: 'Valorant Mobile', genre: 'Tactical FPS', minRam: 6, minCpu: 2, size: '4 GB', tip: 'Estimated beta specs; mid-range 5G chips should handle 60 FPS.' },
-    { plat: 'mobile', cat: 'action', upcoming: false, img: '', name: 'BGMI / PUBG Mobile', genre: 'Battle Royale', minRam: 4, minCpu: 2, size: '3.5 GB', tip: 'Smooth + Extreme (60 FPS) works best on 6GB+ RAM.' },
-    { plat: 'mobile', cat: 'action', upcoming: false, img: '', name: 'Free Fire MAX', genre: 'Battle Royale', minRam: 3, minCpu: 1, size: '1.5 GB', tip: 'Optimized to run smoothly on almost all budget phones.' },
-    { plat: 'mobile', cat: 'action', upcoming: false, img: '', name: 'COD: Warzone Mobile', genre: 'Battle Royale', minRam: 6, minCpu: 3, size: '10 GB', tip: 'Heavy title; needs flagship chip & cooling.' },
-    { plat: 'mobile', cat: 'openworld', upcoming: false, img: '', name: 'Genshin Impact', genre: 'Open World RPG', minRam: 6, minCpu: 2, size: '25 GB', tip: 'Medium graphics advised for steady FPS without heating.' }
-  ];
-
-  function loadInitialPosters() {
-    gamesDB.forEach(function(g) {
-      fetch(API_HOST + '?key=' + API_KEY + '&search=' + encodeURIComponent(g.name) + '&page_size=1')
-        .then(function(r) { return r.json(); })
-        .then(function(d) {
-          if (d.results && d.results[0] && d.results[0].background_image) {
-            g.img = d.results[0].background_image;
-            if (liveGames.length === 0) renderAlbum(gamesDB);
-          }
-        }).catch(function() {});
-    });
-  }
-
-  function saveAndRefresh() {
-    localStorage.setItem('pcRam', document.getElementById('pcRam').value);
-    localStorage.setItem('pcGpu', document.getElementById('pcGpu').value);
-    localStorage.setItem('pcStorage', document.getElementById('pcStorage').value);
-    localStorage.setItem('mobRam', document.getElementById('mobRam').value);
-    localStorage.setItem('mobCpu', document.getElementById('mobCpu').value);
-    var badge = document.getElementById('saveStatus');
-    badge.innerText = 'Saving...';
-    setTimeout(function() { badge.innerText = '✓ Auto-Saved'; }, 300);
-    renderAlbum(liveGames.length > 0 ? liveGames : gamesDB);
-  }
-
-  function setPlatform(p) {
-    platform = p;
-    liveGames = [];
-    document.getElementById('searchInput').value = '';
-    document.getElementById('tabPC').className = p === 'pc' ? 'plat-btn active' : 'plat-btn';
-    document.getElementById('tabMob').className = p === 'mobile' ? 'plat-btn active' : 'plat-btn';
-    document.getElementById('pcSpecsRow').style.display = p === 'pc' ? 'grid' : 'none';
-    document.getElementById('mobSpecsRow').style.display = p === 'mobile' ? 'grid' : 'none';
-    renderAlbum(gamesDB);
-  }
-
-  function setCategory(c, btn) {
-    category = c;
-    liveGames = [];
-    var btns = document.querySelectorAll('.pill-btn');
-    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
-    btn.classList.add('active');
-    renderAlbum(gamesDB);
-  }
-
-  function handleSearch(e) {
-    if (e.key === 'Enter') searchGlobalGames();
-    else {
-      var q = document.getElementById('searchInput').value.trim();
-      if (q === '') { liveGames = []; renderAlbum(gamesDB); }
-      else renderAlbum(gamesDB);
-    }
-  }
-
-  function searchGlobalGames() {
-    var query = document.getElementById('searchInput').value.trim();
-    if (!query) return;
-    var grid = document.getElementById('albumGrid');
-    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:#38bdf8;">⏳ Fetching HD posters & specs for "' + query + '"...</div>';
-    var platFilter = platform === 'pc' ? '4' : '3,21';
-    fetch(API_HOST + '?key=' + API_KEY + '&search=' + encodeURIComponent(query) + '&platforms=' + platFilter + '&page_size=12')
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        liveGames = data.results.map(function(item) {
-          var year = item.released ? parseInt(item.released.split('-')[0]) : 2026;
-          var isHeavy = year >= 2022;
-          var isUpcoming = !item.released || year >= 2026;
-          return {
-            plat: platform, cat: 'all', upcoming: isUpcoming,
-            img: item.background_image || FALLBACK_POSTER, name: item.name,
-            genre: item.genres && item.genres[0] ? item.genres[0].name : 'Action',
-            minRam: isHeavy ? 8 : 4, minGpu: isHeavy ? 3 : 2, recGpu: isHeavy ? 4 : 3, minCpu: isHeavy ? 2 : 1,
-            size: isHeavy ? '70-110 GB' : '20-45 GB',
-            tip: 'Release Date: ' + (item.released || 'TBA') + ' • Rating: ⭐ ' + (item.rating || 'N/A') + '/5'
-          };
-        });
-        renderAlbum(liveGames);
-      }).catch(function() { renderAlbum(gamesDB); });
-  }
-
-  function evaluateGame(game) {
-    if (game.plat === 'pc') {
-      var ram = parseInt(document.getElementById('pcRam').value);
-      var gpu = parseInt(document.getElementById('pcGpu').value);
-      var storage = document.getElementById('pcStorage').value;
-      if (ram < game.minRam || gpu < game.minGpu) return { status: 'red', label: '❌ Low Specs', title: "Won't Run Smoothly", desc: 'Needs at least <strong>' + game.minRam + 'GB RAM</strong> & stronger GPU.' };
-      if (gpu < game.recGpu || storage === 'hdd') return { status: 'yellow', label: '⚠️ Playable', title: 'Playable (Low/Med Settings)', desc: storage === 'hdd' ? 'HDD may cause slow loading.' : 'Keep graphics on Low-Medium for steady FPS.' };
-      return { status: 'green', label: '✅ Smooth', title: 'Optimal (60+ FPS)', desc: 'Your PC/Laptop easily handles this title!' };
-    } else {
-      var mram = parseInt(document.getElementById('mobRam').value);
-      var cpu = parseInt(document.getElementById('mobCpu').value);
-      if (mram < game.minRam || cpu < game.minCpu) return { status: 'red', label: '❌ Laggy', title: 'Not Recommended', desc: 'Requires at least <strong>' + game.minRam + 'GB RAM</strong> & faster processor.' };
-      return { status: 'green', label: '✅ Ready', title: 'Supported & Smooth', desc: 'Your phone can run this game comfortably!' };
-    }
-  }
-
-  function renderAlbum(sourceList) {
-    var query = document.getElementById('searchInput').value.toLowerCase().trim();
-    var grid = document.getElementById('albumGrid');
-    grid.innerHTML = '';
-    var filtered = sourceList.filter(function(g) {
-      if (liveGames.length > 0) return true;
-      return g.plat === platform && (category === 'all' || g.cat === category) && (g.name.toLowerCase().indexOf(query) !== -1 || g.genre.toLowerCase().indexOf(query) !== -1);
-    });
-    if (filtered.length === 0) {
-      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:#38bdf8;">Press <strong>Enter</strong> or click <strong>Search</strong> to load "' + query + '" from 900,000+ global games!</div>';
-      return;
-    }
-    for (var i = 0; i < filtered.length; i++) {
-      (function(game) {
-        var res = evaluateGame(game);
-        var dotClass = res.status === 'green' ? 'dot-green' : (res.status === 'yellow' ? 'dot-yellow' : 'dot-red');
-        var upTag = game.upcoming ? '<span class="upcoming-pill">🔮 Upcoming</span>' : '<span></span>';
-        var posterSrc = game.img || FALLBACK_POSTER;
-        var card = document.createElement('div');
-        card.className = 'game-card';
-        card.onclick = function() { openInstantReport(game, res); };
-        card.inner
+<script src="app.js"></script>
+</body>
+</html>
