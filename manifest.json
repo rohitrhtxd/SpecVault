@@ -6,7 +6,7 @@
   "start_url": "/SpecVault/",
   "scope": "/SpecVault/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": ["tabbed", "window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait",
   "lang": "en",
   "dir": "ltr",
@@ -32,6 +32,32 @@
       "origin": "https://github.io"
     }
   ],
+  "widgets": [
+    {
+      "name": "SpecVault Quick Check",
+      "short_name": "SpecVault",
+      "description": "Quickly check game compatibility",
+      "tag": "specvault-widget",
+      "template": "specvault-template",
+      "ms_ac_template": "/SpecVault/manifest.json",
+      "data": "/SpecVault/manifest.json",
+      "type": "application/json",
+      "screenshots": [
+        {
+          "src": "SpecVault 1 Controller SV.png",
+          "sizes": "1024x1024",
+          "label": "Widget Preview"
+        }
+      ],
+      "icons": [
+        {
+          "src": "SpecVault 1 Controller SV.png",
+          "sizes": "1024x1024",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "shortcuts": [
     {
       "name": "PC & Laptop Games",
@@ -41,7 +67,7 @@
       "icons": [
         {
           "src": "SpecVault 1 Controller SV.png",
-          "sizes": "512x512",
+          "sizes": "1024x1024",
           "type": "image/png"
         }
       ]
@@ -76,7 +102,7 @@
   "icons": [
     {
       "src": "SpecVault 1 Controller SV.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     }
@@ -84,14 +110,14 @@
   "screenshots": [
     {
       "src": "SpecVault 1 Controller SV.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "SpecVault Mobile View"
     },
     {
       "src": "SpecVault 1 Controller SV.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
       "form_factor": "wide",
       "label": "SpecVault Desktop View"
