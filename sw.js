@@ -1,4 +1,4 @@
-const CACHE_NAME = 'specvault-complete-v7';
+const CACHE_NAME = 'specvault-final-v8';
 const FILES_TO_CACHE = [
   '/SpecVault/',
   '/SpecVault/index.html',
@@ -23,5 +23,19 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
       return cachedResponse || fetch(event.request).catch(() => caches.match('/SpecVault/index.html'));
     })
+  );
+});
+
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'sync-vault') event.waitUntil(Promise.resolve());
+});
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'update-vault') event.waitUntil(Promise.resolve());
+});
+
+self.addEventListener('push', (event) => {
+  event.waitUntil(
+    self.registration.showNotification('SpecVault', { body: 'New games added!' })
   );
 });
