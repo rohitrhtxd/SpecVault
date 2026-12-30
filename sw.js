@@ -1,28 +1,30 @@
-const CACHE_NAME = 'specvault-v2';
-const ASSETS = [
-  '/SpecVault/',
-  '/SpecVault/index.html',
-  '/SpecVault/app.js',
-  '/SpecVault/manifest.json'
-];
+const CACHE_NAME = 'specvault-cache-v3';
+const URLS_TO_CACHE = ['/SpecVault/', '/SpecVault/index.html', '/SpecVault/app.js'];
 
-self.addEventListener('install', function(e) {
+self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(ASSETS);
-    })
-  );
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(URLS_TO_CACHE)));
 });
 
-self.addEventListener('activate', function(e) {
+self.addEventListener('activate', (e) => {
   e.waitUntil(self.clients.claim());
 });
 
-self.addEventListener('fetch', function(e) {
+self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then(function(cached) {
-      return cached || fetch(e.request);
-    })
+    caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match('/SpecVault/index.html')))
   );
+});
+
+self.addEventListener('sync', (e) => {
+  if (e.tag === 'sync-games') e.waitUntil(Promise.resolve());
+});
+
+self.addEventListener('periodicsync', (e) => {
+  if (e.tag === 'update-games') e.waitUntil(Promise.resolve());
+});
+
+self.addEventListener('push', (e) => {
+  const title = 'SpecVault Update';
+  e.waitUntil(self.registration.showNotification(title, { body: 'New game specs available!' }));
 });
