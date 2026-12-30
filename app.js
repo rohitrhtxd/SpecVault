@@ -19,7 +19,6 @@ var db = [
   {p:'pc',c:'action',u:0,pr:'Free to Play',i:'',n:'Valorant',g:'Tactical FPS',r:4,v:1,rv:2,s:'35 GB',t:'120+ FPS on almost any modern laptop.',opt:'Multithreaded Rendering ON, Material & Texture Quality Low, V-Sync OFF.'},
   {p:'pc',c:'action',u:0,pr:'Free to Play',i:'',n:'Counter-Strike 2',g:'Tactical FPS',r:8,v:2,rv:3,s:'40 GB',t:'Runs 90+ FPS on Low-Medium settings.',opt:'Boost Player Contrast ON, FSR Quality, Global Shadow Quality Low.'},
   {p:'pc',c:'openworld',u:0,pr:'₹1,999',i:'',n:'Minecraft',g:'Sandbox',r:4,v:1,rv:2,s:'2 GB',t:'Runs smoothly on almost all PCs.',opt:'Render Distance 8-10 Chunks, Simulation Distance 6, Graphics Fast.'},
-
   {p:'mobile',c:'upcoming',u:1,pr:'Free to Play',i:'',n:'Valorant Mobile',g:'Tactical FPS',r:6,mc:2,s:'4 GB',t:'Mid-range 5G chips handle 60 FPS smoothly.',opt:'Graphics Low, Frame Rate High (60 FPS), Anti-Aliasing OFF.'},
   {p:'mobile',c:'action',u:0,pr:'Free to Play',i:'',n:'BGMI / PUBG Mobile',g:'Battle Royale',r:4,mc:2,s:'3.5 GB',t:'Smooth + Extreme (60 FPS) best on 6GB+ RAM.',opt:'Graphics: Smooth, Frame Rate: Extreme, Anti-Aliasing: Close, Auto-Adjust Graphics: Disable.'},
   {p:'mobile',c:'action',u:0,pr:'Free to Play',i:'',n:'Free Fire MAX',g:'Battle Royale',r:3,mc:1,s:'1.5 GB',t:'Runs smoothly on almost all budget phones.',opt:'Display: Standard, High FPS: High, Shadow: OFF.'},
@@ -27,7 +26,6 @@ var db = [
   {p:'mobile',c:'openworld',u:0,pr:'Free to Play',i:'',n:'Genshin Impact',g:'Open World',r:6,mc:2,s:'25 GB',t:'Medium graphics advised for steady FPS.',opt:'Render Resolution: Low/Medium, Shadow Quality: Low, 60 FPS Mode, Motion Blur: OFF.'}
 ];
 
-/* Gaming Sound + Haptic Vibration + Controller Toast */
 function playVaultEffect() {
   if (navigator.vibrate) navigator.vibrate([45, 30, 80]);
   try {
@@ -86,7 +84,6 @@ function setPlatform(x) {
   document.getElementById('tabPC').className = x == 'pc' ? 'plat-btn active' : 'plat-btn';
   document.getElementById('tabMob').className = x == 'mobile' ? 'plat-btn active' : 'plat-btn';
   document.getElementById('tabGear').className = x == 'gear' ? 'plat-btn active' : 'plat-btn';
-
   if (x === 'gear') {
     document.getElementById('gamesView').style.display = 'none';
     document.getElementById('gearView').style.display = 'block';
@@ -110,7 +107,6 @@ function setCategory(x, b) {
 
 function saveAndRefresh() { renderAlbum(cat == 'vault' ? savedVault : (live.length ? live : db)); }
 
-/* Live Keyboard Autocomplete Suggestions */
 function handleSearch(e) {
   var q = document.getElementById('searchInput').value.trim();
   var box = document.getElementById('suggestBox');
@@ -143,7 +139,6 @@ function handleSearch(e) {
   }, 250);
 }
 
-/* Fetch Entire Franchise (Up to 36 Games!) */
 function searchGlobalGames() {
   document.getElementById('suggestBox').style.display = 'none';
   var q = document.getElementById('searchInput').value.trim();
@@ -212,11 +207,9 @@ function renderAlbum(list) {
       if (g.i) { b.src = g.i; b.style.display = 'block'; } else b.style.display = 'none';
       document.getElementById('modalTitle').innerText = g.n;
       document.getElementById('modalSubtitle').innerText = '💰 ' + (g.pr || 'Check Store') + ' • 📦 ' + g.s;
-
       var playableGuide = res.st === 'yellow'
         ? '<div style="margin-top:10px;padding:10px;background:rgba(245,158,11,0.18);border-radius:10px;border:1px solid #f59e0b;"><strong>🛠️ Pro Settings for 60 FPS:</strong><br>' + (g.opt || 'Set Shadows Low, Enable FSR Performance, V-Sync OFF.') + '</div>'
         : '';
-
       document.getElementById('modalBody').innerHTML = '<div class="result-box ' + res.bx + '"><b>' + res.ti + '</b><br>' + res.ds + playableGuide + '<hr style="border-color:rgba(255,255,255,0.1)">💡 ' + g.t + '</div>';
       document.getElementById('specModal').style.display = 'flex';
     };
@@ -224,7 +217,6 @@ function renderAlbum(list) {
     tk.className = isSaved ? 'tick-btn saved' : 'tick-btn';
     tk.innerText = isSaved ? '✓' : '+';
     tk.onclick = function(ev) { toggleVault(ev, g); };
-
     d.innerHTML = im + '<div class="card-overlay"><div class="card-top"><span class="status-badge ' + res.cl + '">' + res.lb + '</span></div><div><span class="price-tag">' + (g.pr || '₹1,999') + '</span><div class="game-title">' + g.n + '</div><div class="game-meta">' + g.g + ' • ' + g.s + '</div></div></div>';
     d.querySelector('.card-top').appendChild(tk);
     grid.appendChild(d);
@@ -232,14 +224,13 @@ function renderAlbum(list) {
 }
 
 function playGameTrailer() {
-  var ytSearch = 'https://' + 'youtube.com' + encodeURIComponent(currentGameName + ' official gameplay trailer');
+  var ytSearch = 'https://' + 'www.' + 'youtube.' + 'com/embed?listType=search&list=' + encodeURIComponent(currentGameName + ' official gameplay trailer');
   var fr = document.getElementById('trailerFrame');
   fr.src = ytSearch;
   fr.style.display = 'block';
   document.getElementById('watchTrailerBtn').style.display = 'none';
 }
 
-/* GEAR, LAPTOPS, MOBILES, PC BUILDER & DIY GUIDE */
 function switchGearTab(tab, btn) {
   document.querySelectorAll('#gearView .pill-btn').forEach(function(e) { e.classList.remove('active'); });
   btn.classList.add('active');
@@ -248,7 +239,7 @@ function switchGearTab(tab, btn) {
 
 function renderGear(tab) {
   var box = document.getElementById('gearContent');
-  var amz = 'https://' + 'www.amazon.in/s?k=';
+  var amz = 'https://' + 'www.' + 'amazon.' + 'in/s?k=';
   if (tab === 'laptops') {
     var laptops = [
       { b: 'Under ₹50,000 (Budget)', n: 'Acer Aspire 7 / Lenovo IdeaPad Gaming 3', sp: 'Ryzen 5 5500H • RTX 2050 (4GB) • 16GB RAM • 512GB SSD', lk: amz + 'RTX+2050+gaming+laptop+16gb' },
@@ -276,4 +267,5 @@ function renderGear(tab) {
     box.innerHTML = '<div class="gear-card"><div style="font-size:16px;font-weight:900;color:#38bdf8;margin-bottom:10px;">🔧 Ghar Par Khud Gaming PC Kaise Banaye (7 Easy Steps)</div>' +
       '<div class="guide-step"><strong>Step 1 (CPU Install):</strong> Motherboard ke socket lever ko kholein, processor ke golden triangle ko socket ke corner se match karke bina dabaye rakhein aur lever lock kar dein.</div>' +
       '<div class="guide-step"><strong>Step 2 (RAM & NVMe SSD):</strong> RAM sticks ko A2 aur B2 slots me click ki awaaz aane tak press karein. NVMe SSD ko M.2 slot me tircha lagakar chote screw se kas dein.</div>' +
-      '<div class="guide-step"><strong>Step 3 (CPU Cooler):</strong> Processor ke upar chawal ke dane ji
+      '<div class="guide-step"><strong>Step 3 (CPU Cooler):</strong> Processor ke upar chawal ke dane jitna Thermal Paste lagayein aur fan/cooler ke 4 screws ko cross (X) pattern me tight karein.</div>' +
+      '<div class="guide-step"><strong>Step 4 (Cabinet
