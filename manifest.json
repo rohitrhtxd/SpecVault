@@ -8,12 +8,8 @@
   "display": "standalone",
   "display_override": ["tabbed", "window-controls-overlay", "standalone"],
   "tab_strip": {
-    "home_tab": {
-      "url": "/SpecVault/"
-    },
-    "new_tab_button": {
-      "url": "/SpecVault/"
-    }
+    "home_tab": { "url": "/SpecVault/" },
+    "new_tab_button": { "url": "/SpecVault/" }
   },
   "orientation": "portrait",
   "lang": "en",
@@ -29,16 +25,11 @@
       "url": "https://github.io"
     }
   ],
-  "launch_handler": {
-    "client_mode": "focus-existing"
-  },
-  "edge_side_panel": {
-    "preferred_width": 400
-  },
+  "launch_handler": { "client_mode": "focus-existing" },
+  "edge_side_panel": { "preferred_width": 400 },
   "scope_extensions": [
-    {
-      "origin": "https://github.io"
-    }
+    { "origin": "https://rawg.io" },
+    { "origin": "https://rawg.io" }
   ],
   "widgets": [
     {
@@ -50,20 +41,8 @@
       "ms_ac_template": "/SpecVault/manifest.json",
       "data": "/SpecVault/manifest.json",
       "type": "application/json",
-      "screenshots": [
-        {
-          "src": "SpecVault 1 Controller SV.png",
-          "sizes": "1024x1024",
-          "label": "Widget Preview"
-        }
-      ],
-      "icons": [
-        {
-          "src": "SpecVault 1 Controller SV.png",
-          "sizes": "1024x1024",
-          "type": "image/png"
-        }
-      ]
+      "screenshots": [{ "src": "SpecVault 1 Controller SV.png", "sizes": "1024x1024", "label": "Widget Preview" }],
+      "icons": [{ "src": "SpecVault 1 Controller SV.png", "sizes": "1024x1024", "type": "image/png" }]
     }
   ],
   "shortcuts": [
@@ -72,63 +51,16 @@
       "short_name": "PC Specs",
       "description": "Check game compatibility for PC & Laptop",
       "url": "/SpecVault/",
-      "icons": [
-        {
-          "src": "SpecVault 1 Controller SV.png",
-          "sizes": "1024x1024",
-          "type": "image/png"
-        }
-      ]
+      "icons": [{ "src": "SpecVault 1 Controller SV.png", "sizes": "1024x1024", "type": "image/png" }]
     }
   ],
-  "protocol_handlers": [
-    {
-      "protocol": "web+specvault",
-      "url": "/SpecVault/?game=%s"
-    }
-  ],
-  "share_target": {
-    "action": "/SpecVault/",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  },
-  "file_handlers": [
-    {
-      "action": "/SpecVault/",
-      "accept": {
-        "application/json": [".specvault"]
-      }
-    }
-  ],
-  "note_taking": {
-    "new_note_url": "/SpecVault/"
-  },
-  "icons": [
-    {
-      "src": "SpecVault 1 Controller SV.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ],
+  "protocol_handlers": [{ "protocol": "web+specvault", "url": "/SpecVault/?game=%s" }],
+  "share_target": { "action": "/SpecVault/", "method": "GET", "params": { "title": "title", "text": "text", "url": "url" } },
+  "file_handlers": [{ "action": "/SpecVault/", "accept": { "application/json": [".specvault"] } }],
+  "note_taking": { "new_note_url": "/SpecVault/" },
+  "icons": [{ "src": "SpecVault 1 Controller SV.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }],
   "screenshots": [
-    {
-      "src": "SpecVault 1 Controller SV.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "SpecVault Mobile View"
-    },
-    {
-      "src": "SpecVault 1 Controller SV.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "SpecVault Desktop View"
-    }
+    { "src": "SpecVault 1 Controller SV.png", "sizes": "1024x1024", "type": "image/png", "form_factor": "narrow", "label": "SpecVault Mobile View" },
+    { "src": "SpecVault 1 Controller SV.png", "sizes": "1024x1024", "type": "image/png", "form_factor": "wide", "label": "SpecVault Desktop View" }
   ]
 }
