@@ -6,7 +6,7 @@
   "start_url": "/SpecVault/",
   "scope": "/SpecVault/",
   "display": "standalone",
-  "display_override": ["tabbed", "window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": ["tabbed", "window-controls-overlay", "standalone"],
   "orientation": "portrait",
   "lang": "en",
   "dir": "ltr",
