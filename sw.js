@@ -1,5 +1,6 @@
-const CACHE_NAME = 'specvault-v5';
-const PRECACHE_URLS = [
+const CACHE_NAME = 'specvault-offline-v6';
+const OFFLINE_URL = '/SpecVault/index.html';
+const ASSETS = [
   '/SpecVault/',
   '/SpecVault/index.html',
   '/SpecVault/app.js',
@@ -7,46 +8,35 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(OFFLINE_URL))
+    );
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networked = fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networked;
-    })
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });
 
-self.addEventListener('sync', (event) => {
-  if (event.tag === 'sync-vault') event.waitUntil(Promise.resolve());
-});
-
-self.addEventListener('periodicsync', (event) => {
-  if (event.tag === 'periodic-vault') event.waitUntil(Promise.resolve());
-});
-
+self.addEventListener('sync', (event) => { event.waitUntil(Promise.resolve()); });
+self.addEventListener('periodicsync', (event) => { event.waitUntil(Promise.resolve()); });
 self.addEventListener('push', (event) => {
-  event.waitUntil(
-    self.registration.showNotification('SpecVault', { body: 'Game database updated!' })
-  );
+  event.waitUntil(self.registration.showNotification('SpecVault', { body: 'Updated!' }));
 });
