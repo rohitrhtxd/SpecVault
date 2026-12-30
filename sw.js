@@ -1,30 +1,31 @@
-const CACHE_NAME = 'specvault-cache-v3';
-const URLS_TO_CACHE = ['/SpecVault/', '/SpecVault/index.html', '/SpecVault/app.js'];
+importScripts('https://googleapis.com');
 
-self.addEventListener('install', (e) => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(URLS_TO_CACHE)));
+const CACHE = "specvault-offline-v4";
+const offlineFallbackPage = "/SpecVault/index.html";
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
-});
-
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match('/SpecVault/index.html')))
+self.addEventListener('install', async (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.add(offlineFallbackPage))
   );
 });
 
-self.addEventListener('sync', (e) => {
-  if (e.tag === 'sync-games') e.waitUntil(Promise.resolve());
-});
+if (workbox.navigationPreload.isSupported()) {
+  workbox.navigationPreload.enable();
+}
 
-self.addEventListener('periodicsync', (e) => {
-  if (e.tag === 'update-games') e.waitUntil(Promise.resolve());
-});
+workbox.routing.registerRoute(
+  new RegExp('/*'),
+  new workbox.strategies.StaleWhileRevalidate({
+    cacheName: CACHE
+  })
+);
 
-self.addEventListener('push', (e) => {
-  const title = 'SpecVault Update';
-  e.waitUntil(self.registration.showNotification(title, { body: 'New game specs available!' }));
-});
+self.addEventListener('sync', (e) => { if (e.tag === 'sync') e.waitUntil(Promise.resolve()); });
+self.addEventListener('periodicsync', (e) => { if (e.tag === 'psync') e.waitUntil(Promise.resolve()); });
+self.addEventListener('push', (e) => { e.waitUntil(self.registration.showNotification('SpecVault', { body: 'Ready!' })); });
