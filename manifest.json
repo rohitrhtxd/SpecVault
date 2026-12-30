@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#09090b",
-  "theme_color": "#1e1b4b"
+  "theme_color": "#1e1b4b",
   "icons": [
     {
       "src": "SpecVault 1 Controller SV.png",
