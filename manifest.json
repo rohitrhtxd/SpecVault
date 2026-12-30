@@ -7,6 +7,14 @@
   "scope": "/SpecVault/",
   "display": "standalone",
   "display_override": ["tabbed", "window-controls-overlay", "standalone"],
+  "tab_strip": {
+    "home_tab": {
+      "url": "/SpecVault/"
+    },
+    "new_tab_button": {
+      "url": "/SpecVault/"
+    }
+  },
   "orientation": "portrait",
   "lang": "en",
   "dir": "ltr",
