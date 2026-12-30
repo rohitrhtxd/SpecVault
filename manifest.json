@@ -28,8 +28,7 @@
   "launch_handler": { "client_mode": "focus-existing" },
   "edge_side_panel": { "preferred_width": 400 },
   "scope_extensions": [
-    { "origin": "https://rawg.io" },
-    { "origin": "https://rawg.io" }
+    { "origin": "https://github.io" }
   ],
   "widgets": [
     {
