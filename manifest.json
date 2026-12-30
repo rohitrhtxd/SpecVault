@@ -2,19 +2,99 @@
   "id": "/SpecVault/",
   "name": "SpecVault",
   "short_name": "SpecVault",
-  "description": "Instant PC, Laptop and Mobile game compatibility checker.",
+  "description": "Instant PC, Laptop and Mobile game compatibility checker with HD posters.",
   "start_url": "/SpecVault/",
   "scope": "/SpecVault/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#09090b",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "utilities", "entertainment"],
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+  "background_color": "#1e1b4b",
   "theme_color": "#1e1b4b",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://github.io"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "scope_extensions": [
+    {
+      "origin": "https://github.io"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "PC & Laptop Games",
+      "short_name": "PC Specs",
+      "description": "Check game compatibility for PC & Laptop",
+      "url": "/SpecVault/",
+      "icons": [
+        {
+          "src": "SpecVault 1 Controller SV.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+specvault",
+      "url": "/SpecVault/?game=%s"
+    }
+  ],
+  "share_target": {
+    "action": "/SpecVault/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "/SpecVault/",
+      "accept": {
+        "application/json": [".specvault"]
+      }
+    }
+  ],
+  "note_taking": {
+    "new_note_url": "/SpecVault/"
+  },
   "icons": [
     {
       "src": "SpecVault 1 Controller SV.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "SpecVault 1 Controller SV.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "SpecVault Mobile View"
+    },
+    {
+      "src": "SpecVault 1 Controller SV.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "SpecVault Desktop View"
     }
   ]
 }
