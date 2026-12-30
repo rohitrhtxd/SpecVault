@@ -1,31 +1,52 @@
-importScripts('https://googleapis.com');
+const CACHE_NAME = 'specvault-v5';
+const PRECACHE_URLS = [
+  '/SpecVault/',
+  '/SpecVault/index.html',
+  '/SpecVault/app.js',
+  '/SpecVault/manifest.json'
+];
 
-const CACHE = "specvault-offline-v4";
-const offlineFallbackPage = "/SpecVault/index.html";
-
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
-
-self.addEventListener('install', async (event) => {
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.add(offlineFallbackPage))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
   );
 });
 
-if (workbox.navigationPreload.isSupported()) {
-  workbox.navigationPreload.enable();
-}
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
 
-workbox.routing.registerRoute(
-  new RegExp('/*'),
-  new workbox.strategies.StaleWhileRevalidate({
-    cacheName: CACHE
-  })
-);
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const networked = fetch(event.request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return response;
+        })
+        .catch(() => cached);
+      return cached || networked;
+    })
+  );
+});
 
-self.addEventListener('sync', (e) => { if (e.tag === 'sync') e.waitUntil(Promise.resolve()); });
-self.addEventListener('periodicsync', (e) => { if (e.tag === 'psync') e.waitUntil(Promise.resolve()); });
-self.addEventListener('push', (e) => { e.waitUntil(self.registration.showNotification('SpecVault', { body: 'Ready!' })); });
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'sync-vault') event.waitUntil(Promise.resolve());
+});
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'periodic-vault') event.waitUntil(Promise.resolve());
+});
+
+self.addEventListener('push', (event) => {
+  event.waitUntil(
+    self.registration.showNotification('SpecVault', { body: 'Game database updated!' })
+  );
+});
